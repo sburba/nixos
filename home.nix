@@ -2,7 +2,7 @@
 
 let
   unstable = import nixpkgs-unstable {
-    inherit (pkgs) system;
+    inherit (pkgs.stdenv.hostPlatform) system;
     config.allowUnfree = true;
   };
 in
@@ -55,7 +55,7 @@ in
     signal-desktop
     google-chrome
     steam
-    antigravity-nix.packages.${pkgs.system}.default
+    antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.git = {
